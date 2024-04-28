@@ -2,7 +2,7 @@
 * **`users/token/`**  
 **POST** - generate a pair of access and refresh tokens.
 
-* **`users/token/refresh`**  
+* **`users/token/refresh/`**  
 **POST** - generate a new pair of access and refresh tokens by using refresh token.
 
 * **`users/register/`**  
