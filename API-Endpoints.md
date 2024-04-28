@@ -41,9 +41,9 @@ Action point - create separate endpoints for viewing Startups and creation of a 
   
 # Endpoints for Projects:
 * **`/projects/`**  
-**GET** - View Projects.  
+**GET** - view Projects.  
 **POST** - create a new Project (currently client can select which Startup should the Project be associated with - this will be removed once Dual Role Functionality is introduced, such that a new Project was automatically associated with the Startup which the User represents in current session).  
-Attaching Project's files is not possible at this endpoint - this is introduced at a separate endpoint (see below)).  
+Attaching Project's files is not possible at this endpoint - this is implemented at a separate one (see below).  
 
 * **`/projects/<project_id>/`**  
 **GET**, **PUT**, **DELETE** - view, update or delete selected Project.  
