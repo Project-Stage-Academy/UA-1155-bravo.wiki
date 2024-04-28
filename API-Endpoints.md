@@ -42,38 +42,38 @@ Attaching Project's files is not possible at this endpoint - this is introduced 
 
 ***
 
-#Endpoints for SignOut:
-**Endpoint Documentation: Logout**
+# Endpoints for SignOut:
+* **Endpoint Documentation: Logout**
 **URL Pattern:**
 **POST** /api/logout/
 **Purpose:**
 This endpoint is used to log out a user by blacklisting their refresh token, ensuring that the user cannot access protected resources without re-authenticating.
 
-**HTTP Method:**
+* **HTTP Method:**
 **POST:** Logs out the user by invalidating the refresh token.
-**Request Format:**
+* **Request Format:**
 **Content-Type:** application/json
-**Body Parameters:**
+* **Body Parameters:**
 **refresh_token** (string, required): The refresh token of the user to be logged out.
-**Sample Request Body:**
+* **Sample Request Body:**
 {
   "refresh_token": "user_refresh_token_here"
 }
-**Response Format:**
-**Success Response:**
+* **Response Format:**
+* **Success Response:**
 **Status Code:** 200 OK
-**Content:**
+* **Content:**
 {
   "message": "User successfully logged out."
 }
-**Error Responses:**
-**Status Code:** 400 Bad Request
-**Content:** { "error": "Invalid token." }
-**Description:** Indicates that the provided refresh token is invalid.
-**Status Code:** 400 Bad Request
-**Content:** { "error": "Refresh token not provided." }
-**Description:** Indicates that the refresh token was not provided in the request body.
-**Status Code:** 500 Internal Server Error
-**Content:** { "error": "An unexpected error occurred." }
-**Description:** Indicates an unexpected server error occurred. The server logs the error for further investigation.
+* **Error Responses:**
+* **Status Code:** 400 Bad Request
+* **Content:** { "error": "Invalid token." }
+* **Description:** Indicates that the provided refresh token is invalid.
+* **Status Code:** 400 Bad Request
+* **Content:** { "error": "Refresh token not provided." }
+* **Description:** Indicates that the refresh token was not provided in the request body.
+* **Status Code:** 500 Internal Server Error
+* **Content:** { "error": "An unexpected error occurred." }
+* **Description:** Indicates an unexpected server error occurred. The server logs the error for further investigation.
 
