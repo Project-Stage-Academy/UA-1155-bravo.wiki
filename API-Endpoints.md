@@ -1,3 +1,13 @@
+# Endpoints for Startups:
+* `/startups/`
+**GET**, **POST** - view all Startups, add a new Startup.  
+Action point - create separate endpoints for viewing Startups and creation of a new one, as with implementation of Dual Role Functionality these two features will have to be accessible by the Investor only / Startup only representatives, respectively (or at least new Startup creation functionality should not be permitted to a user with the Investor role).  
+  
+* `* `/startups/<startup_id>`  
+**GET**, **PUT**, **DELETE** - view / modify selected Startup data, or delete it.
+
+***
+  
 # Endpoints for Projects:
 * `/projects/`  
 **GET** - View Projects.  
