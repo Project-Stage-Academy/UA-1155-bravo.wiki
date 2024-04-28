@@ -17,6 +17,16 @@
 * **`/password-reset/<token>/`**  
 **POST** - reset the password using a token received via email by using new password and confirm it.
 
+
+# Endpoints for Investors:
+* **`/investors/`**  
+**GET**, **POST** - view all Investors, add a new Investor.  
+  
+* **`/startups/<investor_id>`**  
+**GET**, **PUT**, **DELETE** - view / modify selected Startup data, or delete it.
+
+***
+
 # Endpoints for Startups:
 * **`/startups/`**  
 **GET**, **POST** - view all Startups, add a new Startup.  
