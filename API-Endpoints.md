@@ -27,6 +27,7 @@
 
 ***
 
+
 # Endpoints for Startups:
 * **`/startups/`**  
 **GET**, **POST** - view all Startups, add a new Startup.  
