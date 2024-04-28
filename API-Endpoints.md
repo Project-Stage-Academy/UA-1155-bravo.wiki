@@ -25,19 +25,19 @@ Attaching Project's files is not possible at this endpoint - this is introduced 
 * **`/projects/delete-file/<projectfiles_id>/of-project/<project>/`**  
 **DELETE** only. Delete selected file of selected Project.  
   
-* **`shortlisted-projects-of-startup/<startup_id>/`**  
+* **`/projects/shortlisted-projects-of-startup/<startup_id>/`**  
 **GET** only. View Projects owned by selected Startup and which are shortlisted by Investor(s).  
   
-* **`shortlisted-projects-of-investor/<investor_id>/`**  
+* **`/projects/shortlisted-projects-of-investor/<investor_id>/`**  
 **GET** only. View Projects shortlisted by selected Investor.  
   
-* **`shortlist-project/<project_id>/by-investor/<investor_id>/`**  
+* **`/projects/shortlist-project/<project_id>/by-investor/<investor_id>/`**  
 **POST** only. Add selected Project to the list of Projects shortlisted by the selected Investor. Investor's share in the shortlisted Project gets set to 0 (zero).  
   
-* **`subscribe-for-project/<project_id>/by-investor/<investor_id>/for-share/<share>/`**  
+* **`/projects/subscribe-for-project/<project_id>/by-investor/<investor_id>/for-share/<share>/`**  
 **POST** only. Assign a share (0 < share <= 100) of the selected Project's budget for which selected Investor wishes to commit.  
   
-* **`delist-project/<project_id>/by-investor/<investor_id>/`**  
+* **`/projects/delist-project/<project_id>/by-investor/<investor_id>/`**  
 **POST** only. Remove selected Project from the selected Investor's shortlist.  
 
 ***
