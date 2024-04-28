@@ -1,3 +1,22 @@
+# Endpoints for Users:
+* **`/token/`**  
+**POST** - generate a pair of access and refresh tokens.
+
+* **`/token/refresh`**  
+**POST** - generate a new pair of access and refresh tokens by using refresh token.
+
+* **`/register/`**  
+**POST** - create a new User and send verification email.
+
+* **`/email-verify/<token>/`**  
+**POST** - verification link to activate a user.
+
+* **`/password-recovery/`**  
+**POST** - send an email to the user to reset the password.
+
+* **`/password-reset/<token>/`**  
+**POST** - reset the password using a token received via email by using new password and confirm it.
+
 # Endpoints for Startups:
 * **`/startups/`**  
 **GET**, **POST** - view all Startups, add a new Startup.  
