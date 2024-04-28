@@ -22,10 +22,11 @@
 * **`/investors/`**  
 **GET**, **POST** - view all Investors, add a new Investor.  
   
-* **`/startups/<investor_id>`**  
+* **`/investors/<investor_id>`**  
 **GET**, **PUT**, **DELETE** - view / modify selected Startup data, or delete it.
 
 ***
+
 
 
 # Endpoints for Startups:
