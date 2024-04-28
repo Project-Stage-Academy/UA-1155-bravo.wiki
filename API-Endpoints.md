@@ -9,7 +9,7 @@ Attaching Project's files is not possible at this endpoint - this is introduced 
 
 * `/projects/files-of-project/<project_id>/`  
 **GET** - view info about all files of selected Project (viewing info about all files of all existing Projects serves no purpose and is not implemented).  
-**POST** - attach a file of the Project. 
+**POST** - attach a file of the Project.  
 **DELETE** - delete **all** files of selected Project.  
 
 * `/projects/delete-file/<projectfiles_id>/of-project/<project>/`  
