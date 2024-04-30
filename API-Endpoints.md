@@ -31,7 +31,9 @@
 
 # Endpoints for Startups:
 * **`/startups/`**   
-    **GET** only - Display the list of all startups.   
+    **GET** only - Display the list of all startups.  
+    Perform filter startups based on the following criteria: Startup Name, Industry, Country   
+    Example -  **`/startups/?startup_name=St&startup_industry=IT&project_status=open&startup_country=UA`**
 * **`/startups/<int:pk>/`**   
     **GET** - View the data of the selected startup.   
     **PUT** - Modify the data of the selected startup.   
@@ -43,7 +45,8 @@
 * **`/startups/my/`**   
     **GET** - Display the list of startups created by the current user.
 * **`/startups/search/`**   
-    **GET** - Perform a search for startups by name, industry, or country.
+    **GET** - Perform a search for startups by name, industry, or country.   
+    Example - **`/startups/search/?search=IT`**
 
 ***
   
