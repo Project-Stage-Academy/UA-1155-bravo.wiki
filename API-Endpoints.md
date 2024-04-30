@@ -37,7 +37,7 @@
     **PUT** - Modify the data of the selected startup.   
     **DELETE**: Delete the selected startup.
 * **`/startups/add/`**   
-    **POST** only - Create a new startup.
+    **POST** only - Create a new startup.   
     Action point: This endpoint allows users(startup representatives) to create a new startup by sending a POST request with the necessary data. Ensure that only startup representatives have access to the endpoint for adding new startups, and investors cannot perform this action.   
     
 * **`/startups/my/`**   
