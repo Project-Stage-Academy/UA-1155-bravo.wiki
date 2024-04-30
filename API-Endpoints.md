@@ -32,14 +32,14 @@
 # Endpoints for Startups:
 * **`/startups/`**   
     **GET** only - Display the list of all startups.   
-    Action point: Create separate endpoints for viewing startups and adding new ones. Ensure that only startup representatives have access to the endpoint for adding new startups, and investors cannot perform this action.
 * **`/startups/<int:pk>/`**   
     **GET** - View the data of the selected startup.   
     **PUT** - Modify the data of the selected startup.   
     **DELETE**: Delete the selected startup.
 * **`/startups/add/`**   
-    **POST** only - Create a new startup.   
-    This endpoint allows users to create a new startup by sending a POST request with the necessary data.
+    **POST** only - Create a new startup.
+    Action point: This endpoint allows users(startup representatives) to create a new startup by sending a POST request with the necessary data. Ensure that only startup representatives have access to the endpoint for adding new startups, and investors cannot perform this action.   
+    
 * **`/startups/my/`**   
     **GET** - Display the list of startups created by the current user.
 * **`/startups/search/`**   
