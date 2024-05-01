@@ -1,22 +1,25 @@
 # Endpoints for Users:
-* **`users/token/`**  
+* **`/users/token/`**  
 **POST** - generate a pair of access and refresh tokens.
 
-* **`users/token/refresh/`**  
+* **`/users/token/refresh/`**  
 **POST** - generate a new pair of access and refresh tokens by using refresh token.
 
-* **`users/register/`**  
+* **`/users/register/`**  
 **POST** - create a new User and send verification email.
 
-* **`users/email-verify/<token>/`**  
+* **`/users/email-verify/<token>/`**  
 **POST** - verification link to activate a user.
 
-* **`users/password-recovery/`**  
+* **`/users/password-recovery/`**  
 **POST** - send an email to the user to reset the password.
 
-* **`users/password-reset/<token>/`**  
+* **`/users/password-reset/<token>/`**  
 **POST** - reset the password using a token received via email by using new password and confirm it.
+* **`/users/logout/`**  
+**POST** - sign out user from the Platform.  
 
+***
 
 # Endpoints for Investors:
 * **`/investors/`**  
@@ -26,8 +29,6 @@
 **GET**, **PUT**, **DELETE** - view / modify selected Startup data, or delete it.
 
 ***
-
-
 
 # Endpoints for Startups:
 * **`/startups/`**   
