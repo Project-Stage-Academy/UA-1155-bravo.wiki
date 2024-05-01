@@ -26,7 +26,7 @@
 **GET**, **POST** - view all Investors, add a new Investor.  
   
 * **`/investors/<investor_id>`**  
-**GET**, **PUT**, **DELETE** - view / modify selected Startup data, or delete it.
+**GET**, **PUT**, **DELETE** - view / modify selected InvestCo data, or delete it.
 
 ***
 
