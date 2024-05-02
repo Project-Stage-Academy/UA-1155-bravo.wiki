@@ -27,23 +27,27 @@
 **TO BE COMLETED**  
   
 ### Option 1 example  
-    `def get_permissions(self):  
-        if self.action == 'retrieve':  
-            permission_classes = [IsInvestorRole | IsStartupCompanySelected]  
-        elif self.action == 'create':  
-            permission_classes = [IsStartupRole]  
-        elif self.action == 'update' or self.action == 'partial_update' or self.action == 'destroy':  
-            permission_classes = [IsStartupCompanySelected]  
-        else:  
-            permission_classes = [IsAuthenticated]  
-        return [permission() for permission in permission_classes]`  
+```
+def get_permissions(self):  
+if self.action == 'retrieve':
+    permission_classes = [IsInvestorRole | IsStartupCompanySelected]  
+elif self.action == 'create':  
+   permission_classes = [IsStartupRole]  
+elif self.action == 'update' or self.action == 'partial_update' or self.action == 'destroy':  
+    permission_classes = [IsStartupCompanySelected]  
+else:  
+    permission_classes = [IsAuthenticated]  
+    return [permission() for permission in permission_classes]
+```  
   
-### Option 2 example  
-     `from rest_framework import permissions  
+### Option 2 example 
+
+```
+from rest_framework import permissions  
        
-      from users.decorators import user_role_permissions  
+from users.decorators import user_role_permissions  
        
-     permissions_map = {  
+permissions_map = {  
        ('GET', 'list'): [IsInvestorRole],  
        ('GET', 'retrieve'): [IsInvestorCompanySelected, IsStartupCompanySelected],  
        ('POST', 'create'): [IsStartupRole],  
@@ -54,27 +58,30 @@
    
      @user_role_permissions(permissions_map)  
      class ProjectViewSet(viewsets.ModelViewSet):  
-         [rest of the code]`  
+         [rest of the code]
+``` 
   
   
-Option 2 requires file decoators.py in app "users" which is yet to be provided. Draft code for the decorator file (is not tested as yet):  
-    `from rest_framework import permissions  
-     from rest_framework.exceptions import PermissionDenied  
+Option 2 requires file decorators.py in app "users" which is yet to be provided. Draft code for the decorator file (is not tested as yet):
+ 
+``` 
+from rest_framework import permissions  
+from rest_framework.exceptions import PermissionDenied  
        
-    def user_role_permissions(permissions_map):  
+def user_role_permissions(permissions_map):  
     def decorator(viewset):  
-        original_get_permissions = viewset.get_permissions  
+          original_get_permissions = viewset.get_permissions  
              
-        def get_permissions(self):  
-            # Determine which permissions to use based on the request method  
-            method = self.request.method  
-            if method in permissions_map:  
-                method_permissions = permissions_map[method]  
+    def get_permissions(self):  
+        # Determine which permissions to use based on the request method  
+        method = self.request.method  
+        if method in permissions_map:  
+            method_permissions = permissions_map[method]  
             
-                # Apply "OR" logic for permissions  
-                for permission in method_permissions:  
-                    if permission().has_permission(self.request, self):  
-                        return [permission()]  
+            # Apply "OR" logic for permissions  
+            for permission in method_permissions:  
+                if permission().has_permission(self.request, self):  
+                   return [permission()]  
                 raise PermissionDenied("You do not have permission to perform this action.")  
                       
             # Fallback to the original permissions if method is not defined in permissions_map  
@@ -83,6 +90,7 @@ Option 2 requires file decoators.py in app "users" which is yet to be provided. 
         viewset.get_permissions = get_permissions  
         return viewset  
             
-     return decorator`  
+        return decorator
+```  
   
 ***  
