@@ -9,10 +9,8 @@
 # TEXT BELOW IS IN DRAFT, NOT READY FOR USE. DO NOT RELY ON IT.  
   
 ## Available permissions are listed below. A ViewSet / view will return error 403 unless:  
-* `IsRoleSelected` - the client (from whom an HTTP has been made) has selected for the current session a role of Investor or Startup  
-* `IsInvestorRole` - the client has selected a role of Investor (but no InvestCo is selected by the client in the current session)  
+* `IsInvestorRole` - the client (from whom an HTTP has been made) has selected a role of Investor (but no InvestCo is selected by the client in the current session)  
 * `IsStartupRole` - the client has selected a role of Startup (but no StartupCo has been selected by him)  
-* `IsCompanySelected` - the client has a role of either Investor or Startup AND acts for an InvestCo / StartupCo, respectively  
 * `IsInvestorCompanySelected` - the client acts in the current session as an Investor AND has selected an InvestCo   
 * `IsStartupCompanySelected` - the client acts in the current session as a Startup AND has selected an StartupCo   
   
