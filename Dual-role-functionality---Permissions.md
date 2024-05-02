@@ -15,11 +15,11 @@
 * `IsStartupCompanySelected` - the client acts in the current session as a Startup AND has selected an StartupCo   
   
 ***  
-## Usage for custom Viewsets / views you have edesigned for a single endpoint (custom views)
+## Usage for Viewsets / views you have _designed for a single endpoint_ (custom views)
 1. In your `views.py`, from `users.permissions` import each of the above permission classes that you intend to use.  
-2. In the viewset, define permission_classes, for example `permission_classes = [IsInvestorRole]` or `permission_classes = [IsInvestorRole | IsStartupCompanySelected]`.  
+2. In the viewset, define permission_classes, for example `permission_classes = [IsInvestorRole]` or `permission_classes = [IsInvestorRole | IsStartupCompanySelected]`. Note the importance of using _bitwise OR_ operator (`|`) rather than coma (`,`). The former will apply logical OR to the list of permissions, whilst the latter - logical AND.  
   
-## Usage for ViewSets that allow several request method at the same endpoint (ModelViewSet)  
+## Usage for ViewSets that _allow several request methods at the same endpoint_ (ModelViewSet)  
 
 **TO BE COMLETED**  
   
