@@ -4,6 +4,9 @@
   
   
 [Permissions to Endpoints](https://docs.google.com/spreadsheets/d/1Tqlhmmh2ePDF4Qase6Or_i57TERYmjyZ/edit?usp=sharing&ouid=104627373327911387154&rtpof=true&sd=true)
+
+[Perms for CRUD in ViewSets.pdf](https://github.com/Project-Stage-Academy/UA-1155-bravo/files/15188544/Perms.for.CRUD.in.ViewSets.pdf)
+
   
 ***  
 # TEXT BELOW IS IN DRAFT, NOT READY FOR USE. DO NOT RELY ON IT.  
