@@ -70,19 +70,19 @@ from rest_framework.exceptions import PermissionDenied
        
 def user_role_permissions(permissions_map):  
     def decorator(viewset):  
-          original_get_permissions = viewset.get_permissions  
+         original_get_permissions = viewset.get_permissions  
              
-    def get_permissions(self):  
-        # Determine which permissions to use based on the request method  
-        method = self.request.method  
-        if method in permissions_map:  
-            method_permissions = permissions_map[method]  
+         def get_permissions(self):  
+             # Determine which permissions to use based on the request method  
+             method = self.request.method  
+             if method in permissions_map:  
+                 method_permissions = permissions_map[method]  
             
-            # Apply "OR" logic for permissions  
-            for permission in method_permissions:  
-                if permission().has_permission(self.request, self):  
-                   return [permission()]  
-                raise PermissionDenied("You do not have permission to perform this action.")  
+                 # Apply "OR" logic for permissions  
+                for permission in method_permissions:  
+                    if permission().has_permission(self.request, self):  
+                        return [permission()]  
+                    raise PermissionDenied("You do not have permission to perform this action.")  
                       
             # Fallback to the original permissions if method is not defined in permissions_map  
             return original_get_permissions(self)  
@@ -90,7 +90,7 @@ def user_role_permissions(permissions_map):
         viewset.get_permissions = get_permissions  
         return viewset  
             
-        return decorator
+     return decorator
 ```  
   
 ***  
