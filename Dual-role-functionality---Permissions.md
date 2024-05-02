@@ -36,9 +36,9 @@
         return [permission() for permission in permission_classes]`  
   
 ### Option 2 example  
-    `from rest_framework import permissions  
+     `from rest_framework import permissions  
        
-     from users.decorators import user_role_permissions  
+      from users.decorators import user_role_permissions  
        
      permissions_map = {  
        ('GET', 'list'): [IsInvestorRole],  
