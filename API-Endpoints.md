@@ -53,70 +53,46 @@
   
 # Endpoints for Projects:
 * **`/projects/`**  
-**GET** - view Projects.  
-**POST** - create a new Project (currently client can select which Startup should the Project be associated with - this will be removed once Dual Role Functionality is introduced, such that a new Project was automatically associated with the Startup which the User represents in current session).  
+**GET** - view Projects. Returns either (i) all Projects (if the User has Investor role in the current session), or (ii) Projects owned by a particular Startup if the User acts for that Startup in the current session.  
+**POST** - create a new Project. Available only for User acting for a specific Sartup company in the current session.  
 Attaching Project's files is not possible at this endpoint - this is implemented at a separate one (see below).  
 
 * **`/projects/<project_id>/`**  
 **GET**, **PUT**, **DELETE** - view, update or delete selected Project.  
+**GET** is available for Users with Investor role and for Users who act for a Startup which owns Project in question.  
+**PUT** and **DELETE** re available only for Users who act for a Startup which owns that Project.  
 
-* **`/projects/files-of-project/<project_id>/`**  
-**GET** - view info about all files of selected Project (viewing info about all files of all existing Projects serves no purpose and is not implemented).  
+* **`/projects/<project_id>/files/`**  
+**GET** - view info about all files of selected Project.  
 **POST** - attach a file of the Project.  
 **DELETE** - delete **all** files of selected Project.  
+Available only for Users who act for a Startup which owns that Project. TODO - FOR **GET** METHOD, USERS WHO ACT FOR AN INVESTOR COMPANY SHOULD BE ABLE TO ACCESS  
 
-* **`/projects/delete-file/<projectfiles_id>/of-project/<project>/`**  
-**DELETE** only. Delete selected file of selected Project.  
+* **`/projects/<project_id>/file/<projectfile_id>/`**  
+**GET** - return url of the Project's file.
+**DELETE** - delete selected file of selected Project.  
+Available only for Users who act for a Startup which owns that Project. TODO - FOR **GET** METHOD, USERS WHO ACT FOR AN INVESTOR COMPANY SHOULD BE ABLE TO ACCESS  
   
-* **`/projects/shortlisted-projects-of-startup/<startup_id>/`**  
-**GET** only. View Projects owned by selected Startup and which are shortlisted by Investor(s).  
+* **`/projects/followed/`**  
+**GET** only. If the User acts for an Investor in current session, returns Projects followed by that Investor. If the User acts for a Startup, returns that Startup's Projects followed by Investor(s).  
+Available for Users who act for an Investor Company or for the Startup which owns respective Project.  
   
-* **`/projects/shortlisted-projects-of-investor/<investor_id>/`**  
-**GET** only. View Projects shortlisted by selected Investor.  
+* **`/projects/follow/<project_id>/`**  
+**POST** only. Add selected Project to the list of Projects followed by the selected Investor. Investor's share in the Project gets set to 0 (zero).  
+Available for Users who act for an Investor company in the current session.  
   
-* **`/projects/shortlist-project/<project_id>/by-investor/<investor_id>/`**  
-**POST** only. Add selected Project to the list of Projects shortlisted by the selected Investor. Investor's share in the shortlisted Project gets set to 0 (zero).  
+* **`/projects/subscription/<project_id>/<share>/`**  
+**POST** only. Assign a share (0 <= share <= 100) of the selected Project's budget for which the Investor wishes to commit.  
+Available for Users who act for an Investor company in the current session.  
   
-* **`/projects/subscribe-for-project/<project_id>/by-investor/<investor_id>/for-share/<share>/`**  
-**POST** only. Assign a share (0 < share <= 100) of the selected Project's budget for which selected Investor wishes to commit.  
-  
-* **`/projects/delist-project/<project_id>/by-investor/<investor_id>/`**  
+* **`/projects/stop-follow/<project_id>/`**  
 **POST** only. Remove selected Project from the selected Investor's shortlist.  
+Available for Users who act for an Investor company in the current session.  
+  
+* **`/projects/logs/<project_id>/`**  
+**GET** only. View logs for a Project.  
+Available for Users who act for the Startup company which owns relevant Project.  
+
 
 ***
-
-# Endpoints for SignOut:
-* **Endpoint Documentation: Logout**
-**URL Pattern:**
-**POST** /api/logout/
-**Purpose:**
-This endpoint is used to log out a user by blacklisting their refresh token, ensuring that the user cannot access protected resources without re-authenticating.
-
-* **HTTP Method:**
-**POST:** Logs out the user by invalidating the refresh token.
-* **Request Format:**
-**Content-Type:** application/json
-* **Body Parameters:**
-**refresh_token** (string, required): The refresh token of the user to be logged out.
-* **Sample Request Body:**
-{
-  "refresh_token": "user_refresh_token_here"
-}
-* **Response Format:**
-* **Success Response:**
-**Status Code:** 200 OK
-* **Content:**
-{
-  "message": "User successfully logged out."
-}
-* **Error Responses:**
-* **Status Code:** 400 Bad Request
-* **Content:** { "error": "Invalid token." }
-* **Description:** Indicates that the provided refresh token is invalid.
-* **Status Code:** 400 Bad Request
-* **Content:** { "error": "Refresh token not provided." }
-* **Description:** Indicates that the refresh token was not provided in the request body.
-* **Status Code:** 500 Internal Server Error
-* **Content:** { "error": "An unexpected error occurred." }
-* **Description:** Indicates an unexpected server error occurred. The server logs the error for further investigation.
 
