@@ -111,7 +111,7 @@ Available for Users who act for the Startup company which owns relevant Project.
 **GET** - view all subscriptions made by the investor.  
 
 * **`/subscriptions/my/<int:pk>`**  
-**GET** - view selected by id subscription.
+**GET** - view selected by id subscription.  
 **DELETE** - delete selected subscription. 
 
 ***
