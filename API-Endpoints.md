@@ -23,10 +23,16 @@
 
 # Endpoints for Investors:
 * **`/investors/`**  
-**GET**, **POST** - view all Investors, add a new Investor.  
+**GET** - view all Investors add a new Investor.  
   
 * **`/investors/<investor_id>`**  
-**GET**, **PUT**, **DELETE** - view / modify selected InvestCo data, or delete it.
+**GET**, **PUT**, **DELETE** - view / modify selected InvestCo data, or delete it.  
+
+* **`/investors/add`**  
+**POST** - add a new Investor. 
+ 
+* **`/investors/notifications`**  
+**GET** - view notifications (that the startup you are subscribed to has changed the information in the profile)  
 
 ***
 
@@ -95,4 +101,17 @@ Available for Users who act for the Startup company which owns relevant Project.
 
 
 ***
+# Endpoints for Subscriptions:
+   _User with an investor profile can subscribe to startup profiles_
+* **`/subscriptions/add`**  
+**GET** - view all Startup profiles.  
+**POST** - add a new subscription(choosing from the proposed options).  
+  
+* **`/subscriptions/my`**  
+**GET** - view all subscriptions made by the investor.  
 
+* **`/subscriptions/my/<int:pk>`**  
+**GET** - view selected by id subscription.
+**DELETE** - delete selected subscription. 
+
+***
