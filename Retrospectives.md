@@ -17,5 +17,21 @@
 - Strict definition of tasks
 
 
+**Sprint 2**
+
+*What went well*
+- tech skills improvement
+- tasks splitting
+- unknown and new technologies
+
+
+*What needs improvement*
+- clarification and a common vision of the whole project
+- notification about reviews 
+- refresh wiki
+
+
+
+
 
  
