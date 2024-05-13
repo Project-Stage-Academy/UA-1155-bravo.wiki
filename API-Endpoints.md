@@ -41,7 +41,7 @@
     **GET** only - Display the list of all startups.  
     Perform filter startups based on the following criteria: Startup Name, Industry, Country   
     **Example** -  **`/startups/?startup_name=St&startup_industry=IT&project_status=open&startup_country=UA`**
-* **`/startups/<int:pk>/`**   
+* **`/startups/<startup_id>/`**   
     **GET** - View the data of the selected startup.   
     **PUT** - Modify the data of the selected startup.   
     **DELETE**: Delete the selected startup.
@@ -110,7 +110,7 @@ Available for Users who act for the Startup company which owns relevant Project.
 * **`/subscriptions/my`**  
 **GET** - view all subscriptions made by the investor.  
 
-* **`/subscriptions/my/<int:pk>`**  
+* **`/subscriptions/my/<subscription_id>`**  
 **GET** - view selected by id subscription.  
 **DELETE** - delete selected subscription. 
 
